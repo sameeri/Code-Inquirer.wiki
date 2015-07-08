@@ -107,9 +107,10 @@ Let us actually create some questions.
 
 We can find a lot of examples in the Inquirer's [examples folder](https://github.com/SBoudrias/Inquirer.js/tree/master/examples).
 
-Here, however, We would like to model a user subscription list based questions here.
+Here, however, we would like to model a user subscription list based questions here.
 
-We would like to know a user's first and last name
+We would like to know a user's first and last name, email id, age, subscription interests(programming languages in our case), best role, and we finally want to confirm if we submit these details. 
+
 
 ```js
 var inquirer = require('inquirer');
