@@ -204,6 +204,48 @@ $ node index.js
 ? What's your last name? Marryboyina                                    
 And your answers are: { firstName: 'Sameeri', lastName: 'Marryboyina' } 
 ```
+ 
 
-#### Answer object model
+#### Answers object model
 
+The answers provided are stored in a plain object format(name:value) pair.
+
+The name is the `name` provided in the question.
+
+values are different, and are based on the question type.
+
+|question type|data type|value|
+|-------------|---------|-----|
+|input|String|user input|
+|confirm|Boolean|true or false|
+|list|String|user selection|
+|rawlist|String|user selection|
+|checkbox|Array|user selections|
+
+```
+var inquirer = require('inquirer');
+
+function processAnswers(answers){
+  console.log("And your answers are:", answers);
+}
+
+function validateName(name){
+        return name !== '';
+    }
+
+var questions = [
+{
+    message: "What's your first name?",
+    type: "input",
+    name: "firstName",
+    validate: validateName
+},{
+    message: "What's your last name?",
+    type: "input",
+    name: "lastName",
+    validate: validateName
+},
+
+];
+inquirer.prompt(questions, processAnswers);
+```
