@@ -414,7 +414,17 @@ function onValidation(err,val){
 }
 
 function validateName(name) {
-       return Joi.validate(name, Joi.string().required(), onValidation);
+       var schema = Joi.string().required();
+       return Joi.validate(name, schema, onValidation);
+}
+
+function validateAge(age) {
+       var schema = Joi.number().required().min(10).max(99);
+       return Joi.validate(age, , onValidation);
 }
 
 ```
+
+That's so better. Our functions are much smaller and it's easy to ready the schema.
+
+If we had the context of the question object inside the validate methods, we can write a generic function and store the schemas as an object. That would be more awesome. But sadly, i could not figure out how to.
