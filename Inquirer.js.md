@@ -597,3 +597,65 @@ And your answers are: { firstName: 'Sam',
   feedback: 'Good' }
 ```
 
+#### Conditional questions
+
+Let's say a user gives us an "Awesome" rating. We want to give them a treat.
+We will give them either our magnet and sticker, t-shirt or mug. By default, we will give a t-shirt.
+
+We can phrase such questions very easily by including a `when` property on the question object.
+
+```js
+var treatQ = {
+        message: "Thank you soo much! You are Awesome too...",
+        type: "list",
+        name: "treat",
+        choices: ["Magnet&Stickers","T-Shirt", "Mug"],
+        when : function( answers ) {
+                return answers.feedback === "Awesome";
+              },
+        default: "T-Shirt"
+    };
+```
+
+We can specify a function for the the `when` property that can get the `answers` object from inquirer. 
+Also, the default item in the list is the first item in the `choices` array.
+We can override that by specifying a `default` property. 
+
+#### Confirmation questions
+
+Our final question will be a submit question. Confirm returns a true or false. And we would like our default answer to be true in this case.
+
+```js
+var subscribeQ = {
+        message: "Would you like to go ahead and subscribe to our newsletter?",
+        type: "confirm",
+        name: "subscribe"
+        default: true
+    };
+```
+
+```sh
+$ node index.js                                                         
+? What's your first name? Sameeri                                       
+? What's your last name? Marryboyina                                    
+? What's your age? 21                                                   
+? What's your email? sam@sam.com                                        
+? What topics would you like to subscribe to? JavaScript, Ruby          
+? How would you best describe yourself? Intermediate                    
+? How would you rate us? Awesome                                        
+? Thank you soo much! You are Awesome too... Magnet&Stickers            
+? Would you like to go ahead and subscribe to our newsletter? Yes       
+And your answers are: { firstName: 'Sameeri',                           
+  lastName: 'Marryboyina',                                              
+  age: '21',                                                            
+  email: 'sam@sam.com',                                                 
+  topics: [ 'JavaScript', 'Ruby' ],                                     
+  role: 'Intermediate',                                                 
+  feedback: 'Awesome',                                                  
+  treat: 'Magnet&Stickers',                                             
+  subscribe: true }                                                     
+```
+There you go! We have created a bunch of questions, validated some user inputs using joi, provided defaults, provided conditional based questions, created a multiselect based question and built a complete subscription form.
+
+What we actually want to do with the answers depends on the context we are going to use inquirer in.
+
