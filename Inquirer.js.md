@@ -1,0 +1,102 @@
+### Asking questions away!
+
+> We get wise by asking questions, and even if these are not answered, we get wise, for a well-packed question carries its answer on its back as a snail carries its shell. - James Stevens
+
+Have you ever used the `npm init` command? If not, you can read about it [here](https://docs.npmjs.com/cli/init). 
+It's an easy command. It asks you some questions and it will create a package.json file for you to get you started out on your node modules.
+
+Also, if you have worked with the `Yeoman`[http://yeoman.io/] system, and you run `yo` to scaffold a project out, then you know that yo lists out generators available and lets you choose a generator.
+
+Maybe, you want to ask questions like this command, in your command line tool. 
+
+Well, then, you can use [Inquirer.js](https://github.com/SBoudrias/Inquirer.js/). The `yo` cli uses `inquirer`.
+
+Inquirer.js is a framework and a way we can ask our users, questions, at the command line in our node projects. You create your questions, and you use inquirer's api to ask these questions and the answers are made available to you. And you can do something with them. You can parse/validate the answers, go do something based on the responses, for instance. 
+
+[Who uses `Inquirer.js`?](https://www.npmjs.com/browse/depended/inquirer)
+
+So the Inquirer system is built on the model of `questions` and `answers`. Two simple object models.
+
+Let's see how to use this question/answer framework. 
+
+```js
+var inquirer = require('inquirer');
+console.log(inquirer);
+```
+
+```sh
+{ prompts: {},                                                     
+  Separator: { [Function: Separator] exclude: [Function] },        
+  ui:                                                              
+   { BottomBar: { [Function: Prompt] super_: [Function: UI] },     
+     Prompt: { [Function: PromptUI] super_: [Function: UI] } },    
+  createPromptModule: [Function],                                  
+  prompt:                                                          
+   { [Function]                                                    
+     prompts:                                                      
+      { list: [Object],                                            
+        input: [Object],                                           
+        confirm: [Object],                                         
+        rawlist: [Object],                                         
+        expand: [Object],                                          
+        checkbox: [Object],                                        
+        password: [Object] },                                      
+     registerPrompt: [Function],                                   
+     restoreDefaultPrompts: [Function] },                          
+  registerPrompt: [Function],                                      
+  restoreDefaultPrompts: [Function] }                              
+```
+
+Inquirer has a pretty simple object exported. `Seperator`, `ui`, `prompt`.
+`prompt` is a method and that's what we are going to use first.
+
+To ask questions, we create question objects and put them in an array, and pass it to the prompt function.
+We can pass a callback function to prompt.  
+
+After all the questions are asked, the callback function is called by Inquirer.js
+
+Inquirer.js records the answers in a neat object structure for us to look at later and passes it as a parameter to the callback.
+
+```js
+inquirer.prompt([], function(answers){
+});
+```
+or better ...
+
+```js
+function doSomething(answers){
+  // Do whateva you want!
+}
+var questions = [];
+inquirer.prompt(questions, doSomething);
+```
+That's so easy! Now all we need to do is create some questions.
+
+#### The question object model
+
+To do that, we need to understand the `question` object structure. It's an easy object model.
+Docs can be found at https://github.com/SBoudrias/Inquirer.js#question
+
+|property|purpose|
+|--------|-------|
+|message|The question that will be displayed|
+|type|What kind of a question is this?|
+|name|When inquirer stores our answers, how do we know that the answer is for this question|
+|default|Sometimes, you want to provide default answers.|
+|choices|An array of choices for the user to choose from. It can be a function that returns this array as well.|
+|validate|User inputs sometime need to be validated. You might expect a number for an age, but the user might have entered a string.|
+|filter|Given the user selection, we can do something with it by adding a function.|
+
+
+#### Question types
+
+With Inquirer, we can ask a variety of questions. 
+
+|type|how it works|
+|----|------------|
+|input|user can use the keyboard and enter text|
+|list|user can use `up` and `down` arrow keys and select an option from a list of options|
+|rawlist|user can enter an option number or key instead of navigating the list|
+|checkbox|user can select multiple options from a list of options|
+|confirm|user can specify yes or no|
+|password|User inputs text, but all text is displayed as *s on the screen|
