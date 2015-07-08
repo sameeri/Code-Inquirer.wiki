@@ -109,7 +109,7 @@ We can find a lot of examples in the Inquirer's [examples folder](https://github
 
 Here, however, we would like to model a user subscription list based questions here.
 
-We would like to know a user's first and last name, email id, age, subscription interests(programming languages in our case), best role, and we finally want to confirm if we submit these details. 
+We would like to know a user's first and last name, email id, age, subscription interests(programming languages in our case), best role description, a feedback rating(1-5) and we finally want to confirm if we submit these details. 
 
 Let's start with one question first. And we shall keep adding to the list of questions.
 
@@ -530,5 +530,21 @@ function validateTopics(topics){
 Now we can go ahead and look at two types of lists - `list` and `rawlist`. 
 Both allow the user only to select one item. The way user interacts with it is different.
 
+```js
+var roleDescriptionQ = {
+        message: "How would you best describe yourself?",
+        type: "list",
+        name: "role",
+        choices: ["Beginner", "Intermediate", "Coding Ninja" ]
+    };
+```
 
 
+```js
+var feedbackQ= {
+        message: "How would you rate us?",
+        type: "rawlist",
+        name: "feedback",
+        choices: ["Beginner", "Intermediate", "Coding Ninja" ]
+    };
+```
