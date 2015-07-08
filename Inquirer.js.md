@@ -172,3 +172,38 @@ $ node index.js
 ? What's your first name?     
 >> Please enter a valid value 
 ```
+
+From now on, we will just look at the question structures. Since, only the question structures are changing.
+
+Let's ask the last name now. It's similar.
+
+```js
+{
+    message: "What's your last name?",
+    type: "input",
+    validate: function validateLastName(name){
+        return name !== '';
+    }
+}
+```
+
+When i run the script again, i am thrown an ugly error.
+
+```sh
+Error: You must provide a `name` parameter
+```
+
+Apparently i forgot the name property on my latest question. We need a `name` property. Let's fix it.
+
+The name property is a must since it is used in the storing of `answers`.
+This can be observed in our `answers` object.
+
+```sh
+$ node index.js                                                         
+? What's your first name? Sameeri                                       
+? What's your last name? Marryboyina                                    
+And your answers are: { firstName: 'Sameeri', lastName: 'Marryboyina' } 
+```
+
+#### Answer object model
+
