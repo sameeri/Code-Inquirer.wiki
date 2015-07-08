@@ -524,3 +524,11 @@ function validateTopics(topics){
      return Joi.validate(topics, schema, onValidation);
 }
 ```
+
+#### Single item selection lists
+
+Now we can go ahead and look at two types of lists - `list` and `rawlist`. 
+Both allow the user only to select one item. The way user interacts with it is different.
+
+
+
