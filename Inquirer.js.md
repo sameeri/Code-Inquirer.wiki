@@ -254,3 +254,13 @@ var questions = [
 ];
 inquirer.prompt(questions, processAnswers);
 ```
+
+#### Validating with Joi
+
+We can see that our validation logic can quickly get out of control. We would be creating validation code that will be repeated over many projects. A better solution is to use an existing validation framework.
+
+[Joi](https://www.npmjs.com/package/joi) is an amazing validation framework.
+
+As soon as you look at the API, you can see the power. We would like to incorporate such power into our
+questions. 
+
