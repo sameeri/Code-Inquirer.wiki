@@ -354,3 +354,28 @@ function validateName(name) {
 Simple. we want to pass in the name and validate against a `Joi.string().required()` schema. 
 
 If there is an error, we want to return this.
+
+Let's try and work with our validateAge function now. It would be similar code.
+
+```js
+function validateAge(age) {
+       var valid;
+       Joi.validate(age, Joi.number().required().min(10).max(99), function(err,val){
+           if (err){
+               console.log(err.message);
+               valid = err.message;           
+           }
+           else{
+               valid = true;
+               
+           }
+           
+       });
+       return valid;
+}
+
+```
+
+The only thing that changed here is our schema definition, and yeah the variable name called age.
+
+Let's try to refactor this code duplication.
