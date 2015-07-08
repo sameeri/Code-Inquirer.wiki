@@ -379,3 +379,42 @@ function validateAge(age) {
 The only thing that changed here is our schema definition, and yeah the variable name called age.
 
 Let's try to refactor this code duplication.
+
+We are using an unnecessary `valid` variable. We are using it to store either true or the error message.
+Instead we can return true or error message and return it from the function the same value.
+
+```js
+function validateName(name) {
+       return Joi.validate(name, Joi.string().required(), function(err,val){
+           if (err){
+               console.log(err.message);
+               return err.message;         
+           }
+           else{
+              return true;
+               
+           }
+           
+       });
+}
+```
+
+We could also move the `anonymous function` out and name it. Since this is the repeated code.
+
+```js
+function onValidation(err,val){
+    if(err){
+        console.log(err.message);
+        return err.message;         
+    }
+    else{
+        return true;            
+    }
+           
+}
+
+function validateName(name) {
+       return Joi.validate(name, Joi.string().required(), onValidation);
+}
+
+```
