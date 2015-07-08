@@ -434,6 +434,16 @@ Let's continue adding our questions. :)
 Next, we want an email. This is going to be super simple using joi.
 
 ```js
+function validateEmail(email) {
+       return Joi.validate(email, Joi.string().email(), onValidation);
+}
+
+var emailQ = {
+    message: "What's your email?",
+    type: "input",
+    name: "email",
+    validate: validateEmail
+};
 
 ```
 
