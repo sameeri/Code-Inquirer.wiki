@@ -428,3 +428,27 @@ function validateAge(age) {
 That's so better. Our functions are much smaller and it's easy to ready the schema.
 
 If we had the context of the question object inside the validate methods, we can write a generic function and store the schemas as an object. That would be more awesome. But sadly, i could not figure out how to.
+
+Let's continue adding our questions. :)
+
+Next, we want an email. This is going to be super simple using joi.
+
+```js
+
+```
+
+```sh
+$ node index.js                                        
+? What's your first name? Sameeri                      
+? What's your last name? Marryboyina                   
+? What's your age? 31                                  
+? What's your email? sam  
+"value" must be a valid email                             
+? What's your email? sam@                              
+? What's your email? sameeri@smarryboyina.com              
+And your answers are: { firstName: 'Sameeri',          
+  lastName: 'Marryboyina',                             
+  age: '31',                                           
+  email: 'sameeri@smarryboyina.com' }                      
+                                                       
+```
