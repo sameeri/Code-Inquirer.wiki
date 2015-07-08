@@ -208,10 +208,15 @@ And your answers are: { firstName: 'Sameeri', lastName: 'Marryboyina' }
 
 #### Answers object model
 
-The answers provided are stored in a plain object format(name:value) pair.
-
+The answers provided are stored in a plain object format(name-value) pair.
 The name is the `name` provided in the question.
 
+```json
+{
+"firstName" : "Sameeri",
+"lastName" : "Marryboyina",
+}
+```
 values are different, and are based on the question type.
 
 |question type|data type|value|
