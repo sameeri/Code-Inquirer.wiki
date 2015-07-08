@@ -100,3 +100,28 @@ With Inquirer, we can ask a variety of questions.
 |checkbox|user can select multiple options from a list of options|
 |confirm|user can specify yes or no|
 |password|User inputs text, but all text is displayed as *s on the screen|
+
+#### Creating some questions
+
+Let us actually create some questions. 
+
+We can find a lot of examples in the Inquirer's [examples folder](https://github.com/SBoudrias/Inquirer.js/tree/master/examples).
+
+Here, however, We would like to model a user subscription list based questions here.
+
+We would like to know a user's first and last name
+
+```js
+var inquirer = require('inquirer');
+
+function processAnswers(answers){
+  console.log("And your answers are:", answers);
+}
+var questions = [
+{
+    message: "What's your name?",
+    type: "input",
+    name: "name"
+}];
+inquirer.prompt(questions, processAnswers);
+```
