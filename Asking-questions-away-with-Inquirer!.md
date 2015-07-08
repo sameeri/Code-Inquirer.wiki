@@ -11,9 +11,9 @@ Well, then, you can use [Inquirer.js](https://github.com/SBoudrias/Inquirer.js/)
 
 Inquirer.js is a framework and a way we can ask our users, questions, at the command line in our node projects. You create your questions, and you use inquirer's api to ask these questions and the answers are made available to you. And you can do something with them. You can parse/validate the answers, go do something based on the responses, for instance. 
 
-[Who uses `Inquirer.js`?](https://www.npmjs.com/browse/depended/inquirer)
-
 So the Inquirer system is built on the model of `questions` and `answers`. Two simple object models.
+
+#### Getting started with Inquirer.js
 
 Let's see how to use this question/answer framework. 
 
