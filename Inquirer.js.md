@@ -516,4 +516,11 @@ var topicsQ = {
     };
 ```
 
+We can make sure that atleast one item is selected by adding a validation method.
 
+```js
+function validateTopics(topics){
+     var schema = Joi.array().min(1);
+     return Joi.validate(topics, schema, onValidation);
+}
+```
