@@ -546,13 +546,7 @@ and select an option.
 ? How would you best describe yourself?      
 > Beginner                                   
   Intermediate                               
-  Coding Ninja     
-And your answers are: { firstName: 'Sam',
-  lastName: 'Mar',
-  age: '21',
-  email: 'sam@ahsjha.com',
-  topics: [ 'JavaScript', 'C#' ],
-  role: 'Beginner' }                                                                  
+  Coding Ninja                                                                    
 ```
 
 ```js
@@ -578,4 +572,15 @@ The rawlist question interface is a little different.
 
 You get to provide an answer here. If it's anything else than the numbers displayed, you get an error.
 
+The answers object is constructed as such:
+
+```sh
+And your answers are: { firstName: 'Sam',
+  lastName: 'ajas',
+  age: '21',
+  email: 'sa@sak',
+  topics: [ 'JavaScript' ],
+  role: 'Beginner',
+  feedback: 'Good' }
+```
 
