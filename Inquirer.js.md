@@ -462,3 +462,58 @@ And your answers are: { firstName: 'Sameeri',
   email: 'sameeri@smarryboyina.com' }                      
                                                        
 ```
+
+#### Multiselect questions
+
+We need to be able to ask which topics the user is interested in.
+
+```js
+var topicsQ = {
+        message: "What topics would you like to subscribe to?",
+        type: "checkbox",
+        name: "topics",
+        choices: ["JavaScript", "C#", "Ruby", "Java", "Python"]
+    }
+```
+
+That would bring up something like this. User can select multiple items off this list.
+
+```sh
+$ node index.js                                                          
+? What's your first name? Sameeri                                        
+? What's your last name? Marryboyina                                     
+? What's your age? 32                                                    
+? What's your email? sm@marryboyina.com                                  
+? What topics would you like to subscribe to? (Press <space> to select)  
+>(x) JavaScript                                                          
+ (x) C#                                                                  
+ ( ) Ruby                                                                
+ ( ) Java                                                                
+ ( ) Python                                                              
+              
+And your answers are: { firstName: 'Sameeri',
+  lastName: 'Marryboyina',
+  age: '32',
+  email: 'sm@marryboyina.com',
+  topics: [ 'JavaScript', 'C#' ] }                                                           
+```
+
+This is neat. What if we wanted to have JavaScript selected by default. One or more things are initially selected.
+
+This can be done by passing an array of objects to the `choices` property instead of a simple string array.
+
+
+```js
+var topicsQ = {
+        message: "What topics would you like to subscribe to?",
+        type: "checkbox",
+        name: "topics",
+        choices: [{name: "JavaScript", checked: true}, 
+                  {name: "C#", checked: false},
+                  {name: "Java"},
+                  {name: "Ruby"},
+                  {name: "Python", checked:false} ]
+    };
+```
+
+
