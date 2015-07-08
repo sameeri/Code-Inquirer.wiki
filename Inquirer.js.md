@@ -5,7 +5,7 @@
 Have you ever used the `npm init` command? If not, you can read about it [here](https://docs.npmjs.com/cli/init). 
 It's an easy command. It asks you some questions and it will create a package.json file for you to get you started out on your node modules.
 
-Also, if you have worked with the `Yeoman`[http://yeoman.io/] system, and you run `yo` to scaffold a project out, then you know that yo lists out generators available and lets you choose a generator.
+Also, if you have worked with the [`Yeoman`](http://yeoman.io/) system, and you run `yo` to scaffold a project out, then you know that yo lists out generators available and lets you choose a generator.
 
 Maybe, you want to ask questions like this command, in your command line tool. 
 
