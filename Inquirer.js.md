@@ -427,7 +427,12 @@ function validateAge(age) {
 
 That's so better. Our functions are much smaller and it's easy to ready the schema.
 
+Also, the `callback` function is `optional`.
+
+We could have as well written 
+
 If we had the context of the question object inside the validate methods, we can write a generic function and store the schemas as an object. That would be more awesome. But sadly, i could not figure out how to.
+
 
 Let's continue adding our questions. :)
 
