@@ -312,10 +312,45 @@ Awesomeness. But the number entered can be 21298, which might not be a valid age
 
 #### Validating with Joi
 
-We can see that our validation logic can quickly get out of control. We would be creating validation code that will be repeated over many projects. A better solution is to use an existing validation framework.
+We can see that our validation logic can quickly get out of control. Also, we would be creating validation code that will be repeated over many projects. This is totally unnecessary. A better solution is to use an existing validation framework.
 
 [Joi](https://www.npmjs.com/package/joi) is an amazing validation framework.
 
 As soon as you look at the API, you can see the power. We would like to incorporate such power into our
 questions. 
 
+```js
+var joi = require('joi');
+joi.validate(objectToValidate, schemaDefinition, function(err, val){
+});
+```
+
+joi supports complex object validation. You specify the schema and pass in the object to validate, the schema against which the validation needs to be made, and a callback.
+
+With inquirer, we are dealing with simple strings at a time, so we can make validations against simple types.
+
+Also it's important to realize that inquirer expects a `true` if the answer is valid. If it gets a false, it will continue asking the same question. If it gets a string, it thinks that this is an error message. So it displays that message.
+
+Armed with this knowledge, we can redo our validation of names.
+
+```js
+function validateName(name) {
+       var valid;
+       Joi.validate(name, Joi.string().required(), function(err,val){
+           if (err){
+               console.log(err.message);
+               valid = err.message;           
+           }
+           else{
+               valid = true;
+               
+           }
+           
+       });
+       return valid;
+}
+```
+
+Simple. we want to pass in the name and validate against a `Joi.string().required()` schema. 
+
+If there is an error, we want to return this.
