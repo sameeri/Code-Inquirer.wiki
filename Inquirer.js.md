@@ -539,12 +539,43 @@ var roleDescriptionQ = {
     };
 ```
 
+When we are presented the question, we have an interface like this. User can use the `up` and `down` arrow keys
+and select an option.
+
+```sh
+? How would you best describe yourself?      
+> Beginner                                   
+  Intermediate                               
+  Coding Ninja     
+And your answers are: { firstName: 'Sam',
+  lastName: 'Mar',
+  age: '21',
+  email: 'sam@ahsjha.com',
+  topics: [ 'JavaScript', 'C#' ],
+  role: 'Beginner' }                                                                  
+```
 
 ```js
 var feedbackQ= {
         message: "How would you rate us?",
         type: "rawlist",
         name: "feedback",
-        choices: ["Beginner", "Intermediate", "Coding Ninja" ]
+        choices:["Awesome", "Good", "Okay", "You suck" ]
     };
 ```
+
+The rawlist question interface is a little different. 
+
+```sh
+? How would you rate us?
+  1) Awesome
+  2) Good
+  3) Okay
+  4) You suck
+  Answer:
+>> Please enter a valid index
+```
+
+You get to provide an answer here. If it's anything else than the numbers displayed, you get an error.
+
+
