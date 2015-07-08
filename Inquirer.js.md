@@ -420,7 +420,7 @@ function validateName(name) {
 
 function validateAge(age) {
        var schema = Joi.number().required().min(10).max(99);
-       return Joi.validate(age, , onValidation);
+       return Joi.validate(age, schema , onValidation);
 }
 
 ```
@@ -429,7 +429,15 @@ That's so better. Our functions are much smaller and it's easy to ready the sche
 
 Also, the `callback` function is `optional`.
 
-We could have as well written 
+We could have as well written the code without a callback as such.
+
+```js
+function validateAge(age) {
+       var schema = Joi.number().required().min(10).max(99);
+       var result = Joi.validate(age, schema);
+       return result.err ? result.err.message : true;
+}
+```
 
 If we had the context of the question object inside the validate methods, we can write a generic function and store the schemas as an object. That would be more awesome. But sadly, i could not figure out how to.
 
