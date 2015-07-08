@@ -255,6 +255,61 @@ var questions = [
 inquirer.prompt(questions, processAnswers);
 ```
 
+#### Adding number based questions
+
+Our next question in the list is finding the user's age.
+
+```js
+function validateAge(age)
+{
+   var isValid = !_.isNaN(parseFloat(age));
+   return isValid || "Age should be a number!";
+}
+
+var ageQ = {
+    message: "What's your age?",
+    type: "input",
+    name: "age",
+    validate: validateAge
+};
+```
+
+When we interact with this question at the command line
+
+```sh
+$ node index.js                                    
+? What's your first name? Sameeri
+? What's your last name? Marryboyina
+? What's your age? 219928kjsakj                    
+And your answers are: { firstName: 'Sameeri',       
+  lastName: 'Marryboyina',                            
+  age: '219928kjsakj' }                            
+```
+Wierd! Well, it's not, actually. Small mechanics here.
+
+Our validation code does this piece of test : `parseFloat("219928kjsakj")`.
+
+This would return the number 219928. 
+
+This is not a `NaN`. So it's fine, the function returns `true`.
+
+A signal is sent to inquirer, that this answer is valid, please store the response.
+
+Well, inquirer stores the input as is.
+
+Since we only want integers, we can just use a simple regular expression `/^\d+$/`.
+
+Now our validateAge method looks very simple and it only allows integers.
+
+```js
+function validateAge(age)
+{
+   var reg = /^\d+$/;
+   return reg.test(age) || "Age should be a number!";
+}
+```
+Awesomeness. But the number entered can be 21298, which might not be a valid age.
+
 #### Validating with Joi
 
 We can see that our validation logic can quickly get out of control. We would be creating validation code that will be repeated over many projects. A better solution is to use an existing validation framework.
