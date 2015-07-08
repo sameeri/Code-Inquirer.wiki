@@ -111,6 +111,7 @@ Here, however, we would like to model a user subscription list based questions h
 
 We would like to know a user's first and last name, email id, age, subscription interests(programming languages in our case), best role, and we finally want to confirm if we submit these details. 
 
+Let's start with one question first. And we shall keep adding to the list of questions.
 
 ```js
 var inquirer = require('inquirer');
@@ -120,9 +121,54 @@ function processAnswers(answers){
 }
 var questions = [
 {
-    message: "What's your name?",
+    message: "What's your first name?",
     type: "input",
-    name: "name"
+    name: "firstName"
 }];
 inquirer.prompt(questions, processAnswers);
+```
+
+When we run the script using `node index.js` command, we are asked the first name.
+
+```sh
+$ node index.js                                  
+? What's your first name? Sameeri                
+And your answers are: { firstName: 'Sameeri' }   
+```
+Just to test it out, i ran the command again, and this time did not provide an answer.
+
+```sh
+$ node index.js                          
+? What's your first name?                
+And your answers are: { firstName: '' }  
+```
+
+An empty response is still valid. We should maybe check for an empty string and make this a `required`.
+
+To do this is simple, adding a `validate` property and attaching a validation method will do the trick.
+
+```js
+var inquirer = require('inquirer');
+
+function processAnswers(answers){
+  console.log("And your answers are:", answers);
+}
+var questions = [
+{
+    message: "What's your first name?",
+    type: "input",
+    name: "firstName",
+    validate: function validateFirstName(name){
+        return name !== '';
+    }
+}];
+inquirer.prompt(questions, processAnswers);
+```
+
+Now, when we run the command, we are presented with the same question. However, not answering it is a no-no.
+How sweet!
+```sh
+$ node index.js               
+? What's your first name?     
+>> Please enter a valid value 
 ```
