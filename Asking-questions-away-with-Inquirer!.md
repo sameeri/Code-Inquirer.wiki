@@ -561,7 +561,7 @@ and select an option.
 ```
 
 ```js
-var feedbackQ= {
+var feedbackQ = {
         message: "How would you rate us?",
         type: "rawlist",
         name: "feedback",
